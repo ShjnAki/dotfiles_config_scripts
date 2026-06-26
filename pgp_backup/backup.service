@@ -1,0 +1,9 @@
+[Unit]
+Description=Encrypted backup (database + files) to private repository
+Wants=docker.service network-online.target
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+Environment=HOME=/root
+ExecStart=/opt/backups/backup-moonlight.sh /opt/backups/backup-moonlight.env

@@ -1,0 +1,104 @@
+source "https://rubygems.org"
+ruby "3.4.7"
+
+# ============================================================
+# CORE
+# ============================================================
+gem "rails", "~> 8.1.2", ">= 8.1.2.1"
+gem "puma", ">= 5.0"            # Serveur HTTP
+gem "bootsnap", require: false  # Accélère le boot de l'app
+
+# ============================================================
+# BASE DE DONNÉES
+# ============================================================
+gem "pg"                      # PostgreSQL (dev, prod, Heroku)
+# gem "sqlite3", ">= 2.1"     # Désactivé — remplacé par pg
+
+# ============================================================
+# ASSETS & FRONTEND
+# ============================================================
+gem "propshaft"               # Pipeline d'assets (remplace Sprockets)
+gem "dartsass-rails"          # Compilation SCSS via Dart Sass
+gem "importmap-rails"         # Gestion des imports JS sans bundler
+gem "turbo-rails"             # Hotwire Turbo (navigation SPA-like)
+gem "stimulus-rails"          # Hotwire Stimulus (controllers JS légers)
+# ============================================================
+# AUTHENTIFICATION & AUTORISATIONS
+# ============================================================
+gem "devise"                  # Authentification (sessions, inscription, mdp)
+gem "pundit"                  # Gestion des rôles et permissions
+# ============================================================
+# PAIEMENT
+# ============================================================
+gem "stripe"                  # Paiement en ligne (prévu V2)
+
+# ============================================================
+# API & SÉRIALISATION
+# ============================================================
+gem "jbuilder"                # Construction de réponses JSON (vues .json.jbuilder)
+gem "faraday"                  # Requêtes HTTP (API externes)
+
+# ============================================================
+# TRAITEMENT D'IMAGES
+# ============================================================
+gem "image_processing", "~> 1.2"  # Redimensionnement / traitement (Active Storage)
+
+# ============================================================
+# SOLID (cache, jobs, websockets — backends natifs Rails 8)
+# ============================================================
+gem "solid_cache"             # Cache DB-backed (remplace Redis pour le cache)
+gem "solid_queue"             # File de jobs DB-backed (remplace Sidekiq simple)
+gem "solid_cable"             # Action Cable DB-backed (remplace Redis pour WS)
+gem "imagekitio"             # CDN + optimisation d'images (remplace Cloudinary)
+gem "imagekitio-rails"      # Intégration ImageKit dans Rails (helpers, upload direct)
+
+# ============================================================
+# SÉCURITÉ (dépendances forcées)
+# ============================================================
+gem "bcrypt", ">= 3.1.22"        # Hachage des mots de passe (requis par Devise)
+gem "json", ">= 2.19.2"          # Version sécurisée forcée
+gem "loofah", ">= 2.25.1"        # Sanitisation HTML (protection XSS)
+
+# ============================================================
+# DÉPLOIEMENT
+# ============================================================
+gem "kamal", require: false    # Déploiement Docker (non utilisé sur Heroku, à retirer)
+gem "thruster", require: false # Proxy HTTP/2 + cache assets (utile si self-hosted)
+
+# ============================================================
+# TIMEZONE (Windows / JRuby uniquement)
+# ============================================================
+gem "tzinfo-data", platforms: %i[ windows jruby ]
+
+# ============================================================
+# FACTURES & PDF & CSV
+# ============================================================
+gem "prawn"
+gem "prawn-table"
+gem "prawn-svg"
+gem "csv"
+
+# ============================================================
+# MAILER
+# ============================================================
+gem "letter_opener_web", group: :development
+
+# # ============================================================
+# DÉVELOPPEMENT & TEST
+# ============================================================
+group :development, :test do
+  gem "dotenv-rails"           # Variables d'environnement via .env
+  gem "debug", platforms: %i[mri windows], require: "debug/prelude"  # Debugger
+  gem "bundler-audit", require: false    # Audit des gems pour vulnérabilités connues
+  gem "brakeman", require: false         # Analyse statique de sécurité Rails
+  gem "rubocop-rails-omakase", require: false  # Linter / style de code
+end
+
+group :development do
+  gem "web-console"            # Console Rails dans le navigateur sur les pages d'erreur
+end
+
+group :test do
+  gem "capybara"               # Tests d'intégration (simulation navigateur)
+  gem "selenium-webdriver"     # Driver navigateur pour Capybara
+end
