@@ -1,7 +1,3 @@
-#################################################################################
-# 
-set -e  # Exit on error
-
 # Colors
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -26,9 +22,7 @@ error() {
     echo -e "${RED}✗${NC} $1"
 }
 
-#################################################################################
 # 1. SYSTEM UPDATE
-#################################################################################
 
 log "1/7 — Updating system..."
 sudo apt update && sudo apt upgrade -y
@@ -49,9 +43,7 @@ sudo apt install -y \
 
 success "Essential tools installed"
 
-#################################################################################
 # 3. ZSH + OH MY ZSH
-#################################################################################
 
 log "3/7 — Configuring ZSH..."
 
@@ -70,7 +62,7 @@ git clone -q https://github.com/zsh-users/zsh-autosuggestions \
 git clone -q https://github.com/zsh-users/zsh-syntax-highlighting \
     ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting 2>/dev/null || true
 
-# .zshrc config
+# .zshrc config (mine)
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="" # leave empty to use the custom prompt defined below
 
@@ -90,8 +82,6 @@ source $ZSH/oh-my-zsh.sh
 autoload -U colors && colors
 PROMPT="%{$fg[red]%}%n%{$reset_color%}:%{$fg[yellow]%}%~%{$reset_color%}%% "
 
-export PATH="$HOME/.rbenv/bin:$PATH"
-eval "$("$HOME/.rbenv/bin/rbenv" init - zsh)"
 export EDITOR='nano'
 export LANG=''
 export PATH="$HOME/.local/bin:$PATH"
@@ -152,7 +142,8 @@ echo \
 
 sudo apt update && sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
-# Allow user to run docker without sudo
+echo "Allow user to run docker without sudo"
+echo "Useful for your non-sudo user"
 sudo usermod -aG docker root
 
 success "Docker installed"
